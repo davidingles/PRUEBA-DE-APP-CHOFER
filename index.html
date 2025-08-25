@@ -70,7 +70,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label>(8) Apellidos y nombre:</label>
-                    <select>
+                    <select id="driver-select-form">
                         <option>ANGEL LATORRE LOPEZ</option>
                         <option>DAVID INGLES LOPEZ</option>
                         <option>MIGUE ANGEL SANCHEZ MARTINES</option>
@@ -102,33 +102,33 @@
             <div class="form-row">
                 <div class="form-group">
                     <label>(12) desde (día, mes, año, hora):</label>
-                    <span>11/8/2025 19:00</span>
+                    <span id="start-date-form"></span>
                 </div>
             </div>
             <div class="form-row">
                 <div class="form-group">
                     <label>(13) hasta (día, mes, año, hora):</label>
-                    <span>25/8/2025 07:00</span>
+                    <span id="end-date-form"></span>
                 </div>
             </div>
             <div class="form-row checkboxes">
                 <div class="form-group">
-                    <label>(14) <input type="checkbox"> estuvo de baja por enfermedad***</label>
+                    <label>(14) <input type="checkbox" id="reason-14-form"> estuvo de baja por enfermedad***</label>
                 </div>
                 <div class="form-group">
-                    <label>(15) <input type="checkbox" checked> estuvo de vacaciones***</label>
+                    <label>(15) <input type="checkbox" id="reason-15-form"> estuvo de vacaciones***</label>
                 </div>
                 <div class="form-group">
-                    <label>(16) <input type="checkbox"> estuvo de permiso o de descanso***</label>
+                    <label>(16) <input type="checkbox" id="reason-16-form"> estuvo de permiso o de descanso***</label>
                 </div>
                 <div class="form-group">
-                    <label>(17) <input type="checkbox"> *** RTEA led o 6002/165°n (EC) otnemalgeR led nóicacilpa ed otibmá led odiulcxe olucíhev nu ojudnoc</label>
+                    <label>(17) <input type="checkbox" id="reason-17-form"> *** RTEA led o 6002/165°n (EC) otnemalgeR led nóicacilpa ed otibmá led odiulcxe olucíhev nu ojudnoc</label>
                 </div>
                 <div class="form-group">
-                    <label>(18) <input type="checkbox"> efectuó un trabajo distinto del de conducción***</label>
+                    <label>(18) <input type="checkbox" id="reason-18-form"> efectuó un trabajo distinto del de conducción***</label>
                 </div>
                 <div class="form-group">
-                    <label>(19) <input type="checkbox"> estuvo disponible***</label>
+                    <label>(19) <input type="checkbox" id="reason-19-form"> estuvo disponible***</label>
                 </div>
             </div>
         </div>
@@ -138,7 +138,7 @@
                     <label>(20) Lugar:</label>
                     <span>LORQUÍ</span>
                     <label>Fecha:</label>
-                    <span id="date-20">25/08/2025</span>
+                    <span id="date-20"></span>
                 </div>
             </div>
             <div class="form-row">
@@ -160,7 +160,7 @@
                     <label>(22) Lugar:</label>
                     <span>LORQUI</span>
                     <label>Fecha:</label>
-                    <span id="date-22">25/08/2025</span>
+                    <span id="date-22"></span>
                 </div>
             </div>
             <div class="form-row">
@@ -176,7 +176,47 @@
             <p>*** Márquese sólo una casilla.</p>
         </div>
     </div>
-    <button id="create-pdf">Crear PDF</button>
+
+    <div id="activity-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-step" id="step1">
+                <h2>¿Cuál es el conductor?</h2>
+                <select id="driver-select">
+                    <option>ANGEL LATORRE LOPEZ</option>
+                    <option>DAVID INGLES LOPEZ</option>
+                    <option>MIGUE ANGEL SANCHEZ MARTINES</option>
+                    <option>ELENA LATORRE LOPEZ</option>
+                </select>
+            </div>
+            <div class="modal-step" id="step2" style="display: none;">
+                <h2>MOTIVO DE CESE DE ACTIVIDAD</h2>
+                <div class="checkboxes">
+                    <label><input type="checkbox" name="reason" value="14"> Estuvo de baja por enfermedad***</label>
+                    <label><input type="checkbox" name="reason" value="15"> Estuvo de vacaciones***</label>
+                    <label><input type="checkbox" name="reason" value="16"> Estuvo de permiso o de descanso***</label>
+                    <label><input type="checkbox" name="reason" value="17"> *** RTEA led o 6002/165°n (EC) otnemalgeR led nóicacilpa ed otibmá led odiulcxe olucíhev nu ojudnoc</label>
+                    <label><input type="checkbox" name="reason" value="18"> Efectuó un trabajo distinto del de conducción***</label>
+                    <label><input type="checkbox" name="reason" value="19"> Estuvo disponible***</label>
+                </div>
+            </div>
+            <div class="modal-step" id="step3" style="display: none;">
+                <h2>Fechas de Cese y Reanudación</h2>
+                <label>Desde (día, mes, año, hora): <input type="datetime-local" id="start-datetime"></label>
+                <label>Hasta (día, mes, año, hora): <input type="datetime-local" id="end-datetime"></label>
+            </div>
+
+            <div class="modal-navigation">
+                <button id="prev-step" class="arrow">&#8249;</button>
+                <div class="step-indicators">
+                    <span class="step-indicator active"></span>
+                    <span class="step-indicator"></span>
+                    <span class="step-indicator"></span>
+                </div>
+                <button id="next-step" class="arrow">&#8250;</button>
+                <button id="create-pdf-from-modal">CREAR</button>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
