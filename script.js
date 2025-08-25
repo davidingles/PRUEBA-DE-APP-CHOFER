@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const prevBtn = document.getElementById('prev-step');
     const nextBtn = document.getElementById('next-step');
     const createPdfBtn = document.getElementById('create-pdf-from-modal');
+    const startDatetime = document.getElementById('start-datetime');
+    const endDatetime = document.getElementById('end-datetime');
 
     let currentStep = 0;
 
@@ -24,26 +26,12 @@ document.addEventListener('DOMContentLoaded', function() {
         createPdfBtn.style.display = stepIndex === steps.length - 1 ? 'block' : 'none';
     }
 
-    prevBtn.addEventListener('click', function() {
-        if (currentStep > 0) {
-            currentStep--;
-            showStep(currentStep);
-        }
-    });
-
-    nextBtn.addEventListener('click', function() {
-        if (currentStep < steps.length - 1) {
-            currentStep++;
-            showStep(currentStep);
-        }
-    });
-
-    createPdfBtn.addEventListener('click', function() {
+    function processAndCloseModal() {
         // 1. Gather data from modal
         const driver = document.getElementById('driver-select').value;
         const reasons = document.querySelectorAll('input[name="reason"]:checked');
-        const startDate = new Date(document.getElementById('start-datetime').value);
-        const endDate = new Date(document.getElementById('end-datetime').value);
+        const startDate = new Date(startDatetime.value);
+        const endDate = new Date(endDatetime.value);
 
         // 2. Populate the form
         document.getElementById('driver-select-form').value = driver;
@@ -71,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // 4. Generate PDF
         generatePDF();
-    });
+    }
 
     function generatePDF() {
         const element = document.getElementById('content');
@@ -90,6 +78,32 @@ document.addEventListener('DOMContentLoaded', function() {
             pdf.save("certificacion.pdf");
         });
     }
+
+    prevBtn.addEventListener('click', function() {
+        if (currentStep > 0) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+
+    nextBtn.addEventListener('click', function() {
+        if (currentStep < steps.length - 1) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+
+    createPdfBtn.addEventListener('click', processAndCloseModal);
+
+    function checkDatesAndCloseModal() {
+        if (startDatetime.value && endDatetime.value) {
+            processAndCloseModal();
+        }
+    }
+
+    startDatetime.addEventListener('change', checkDatesAndCloseModal);
+    endDatetime.addEventListener('change', checkDatesAndCloseModal);
+
 
     // Initial setup
     modal.style.display = 'flex';
