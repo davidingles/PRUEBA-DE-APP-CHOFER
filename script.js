@@ -7,7 +7,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const indicators = document.querySelectorAll('.step-indicator');
     const prevBtn = document.getElementById('prev-step');
     const nextBtn = document.getElementById('next-step');
-    const createPdfBtn = document.getElementById('create-pdf-from-modal');
+    const acceptModalBtn = document.getElementById('create-pdf-from-modal');
+    const startDateInput = document.getElementById('start-datetime');
+    const endDateInput = document.getElementById('end-datetime');
+
+    function checkDateTimeInputs() {
+        if (startDateInput.value && endDateInput.value) {
+            acceptModalBtn.disabled = false;
+        } else {
+            acceptModalBtn.disabled = true;
+        }
+    }
 
     let currentStep = 0;
 
@@ -21,7 +31,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
         prevBtn.style.display = stepIndex === 0 ? 'none' : 'block';
         nextBtn.style.display = stepIndex === steps.length - 1 ? 'none' : 'block';
-        createPdfBtn.style.display = stepIndex === steps.length - 1 ? 'block' : 'none';
+        acceptModalBtn.style.display = stepIndex === steps.length - 1 ? 'block' : 'none';
+        if (stepIndex === steps.length - 1) {
+            checkDateTimeInputs(); // Re-check state when this step is shown
+        }
     }
 
     prevBtn.addEventListener('click', function() {
@@ -38,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    createPdfBtn.addEventListener('click', function() {
+        acceptModalBtn.addEventListener('click', function() {
         // 1. Gather data from modal
         const driver = document.getElementById('driver-select').value;
         const reasons = document.querySelectorAll('input[name="reason"]:checked');
@@ -68,12 +81,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // 3. Close modal
         modal.style.display = 'none';
         container.classList.remove('blur');
-
-        // 4. Generate PDF
-        generatePDF();
     });
 
-    function generatePDF() {
+    function generatePdfFromMainForm() {
         const element = document.getElementById('content');
         html2canvas(element).then(canvas => {
             const imgData = canvas.toDataURL('image/png');
@@ -87,12 +97,29 @@ document.addEventListener('DOMContentLoaded', function() {
             const newHeight = newWidth * ratio;
 
             pdf.addImage(imgData, 'PNG', margin, margin, newWidth, newHeight);
-            pdf.save("certificacion.pdf");
+
+            const driverName = document.getElementById('driver-select-form').value;
+            const date = new Date();
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            const formattedDate = `${day}-${month}-${year}`;
+            const filename = `${formattedDate}_${driverName.replace(/[^a-zA-Z0-9]/g, '_')}.pdf`;
+
+            pdf.save(filename);
         });
     }
+
+        const createPdfMainBtn = document.getElementById('create-pdf-main-btn');
+    createPdfMainBtn.addEventListener('click', generatePdfFromMainForm);
 
     // Initial setup
     modal.style.display = 'flex';
     container.classList.add('blur');
     showStep(currentStep);
+
+    startDateInput.addEventListener('input', checkDateTimeInputs);
+    endDateInput.addEventListener('input', checkDateTimeInputs);
+
+    checkDateTimeInputs();
 });
